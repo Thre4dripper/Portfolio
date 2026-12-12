@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-11T16:43:54.610Z",
+  "syncedAt": "2026-12-12T15:45:45.711Z",
   "user": {
     "login": "Thre4dripper",
     "avatar_url": "https://avatars.githubusercontent.com/u/82382156?v=4",
@@ -13,7 +13,7 @@
       "year": 2021
     },
     "orgs": [],
-    "totalStars": 94,
+    "totalStars": 95,
     "publicRepos": 77
   },
   "repos": [
@@ -445,7 +445,7 @@
       "forks_count": 1,
       "language": "JavaScript",
       "fork": false,
-      "pushed_at": "2026-12-11T14:24:12Z"
+      "pushed_at": "2026-12-12T14:15:34Z"
     },
     {
       "name": "Canvas-ParticleText-WebApp",
@@ -735,14 +735,14 @@
       "forks_count": 0,
       "language": "Shell",
       "fork": false,
-      "pushed_at": "2026-12-11T16:24:07Z"
+      "pushed_at": "2026-12-12T13:10:37Z"
     },
     {
       "name": "tidefetch",
       "html_url": "https://github.com/Thre4dripper/tidefetch",
       "description": "Tidefetch is a keyboard-first terminal UI for the aria2 download engine, built for people who live in a shell. The same binary also serves a self-hosted web UI, so headless servers and homelabs get a browser dashboard on demand.",
       "stargazers_count": 9,
-      "forks_count": 2,
+      "forks_count": 0,
       "language": "Go",
       "fork": false,
       "pushed_at": "2026-11-14T16:15:43Z"
@@ -751,7 +751,7 @@
       "name": "Infinity-Castle-ThreeJs",
       "html_url": "https://github.com/Thre4dripper/Infinity-Castle-ThreeJs",
       "description": "🏮 An infinite, self-assembling Japanese castle in your browser. Fly through it as a crow — procedural architecture, weather and sound, zero art assets. Pure Three.js. 無限城",
-      "stargazers_count": 26,
+      "stargazers_count": 27,
       "forks_count": 2,
       "language": "TypeScript",
       "fork": false,
@@ -775,7 +775,7 @@
       "forks_count": 0,
       "language": "Astro",
       "fork": false,
-      "pushed_at": "2026-12-10T15:36:02Z"
+      "pushed_at": "2026-12-11T16:43:56Z"
     },
     {
       "name": "Chronoscape-ThreeJs",
@@ -785,7 +785,7 @@
       "forks_count": 1,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-09T15:55:53Z"
+      "pushed_at": "2026-12-12T15:04:38Z"
     }
   ]
 }
