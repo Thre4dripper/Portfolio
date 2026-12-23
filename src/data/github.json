@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-22T07:42:22.162Z",
+  "syncedAt": "2026-12-23T07:30:38.471Z",
   "user": {
     "login": "Thre4dripper",
     "avatar_url": "https://avatars.githubusercontent.com/u/82382156?v=4",
     "followers": 55,
-    "public_repos": 77
+    "public_repos": 78
   },
   "story": {
     "joinedYear": 2021,
@@ -14,7 +14,7 @@
     },
     "orgs": [],
     "totalStars": 95,
-    "publicRepos": 77
+    "publicRepos": 78
   },
   "repos": [
     {
@@ -445,7 +445,7 @@
       "forks_count": 1,
       "language": "JavaScript",
       "fork": false,
-      "pushed_at": "2026-12-22T06:05:57Z"
+      "pushed_at": "2026-12-23T05:29:50Z"
     },
     {
       "name": "Canvas-ParticleText-WebApp",
@@ -625,7 +625,7 @@
       "forks_count": 5,
       "language": "TypeScript",
       "fork": false,
-      "pushed_at": "2026-12-15T09:08:17Z"
+      "pushed_at": "2026-12-22T09:08:04Z"
     },
     {
       "name": "express-master-controller",
@@ -735,7 +735,7 @@
       "forks_count": 0,
       "language": "Shell",
       "fork": false,
-      "pushed_at": "2026-12-22T03:55:57Z"
+      "pushed_at": "2026-12-23T02:40:15Z"
     },
     {
       "name": "tidefetch",
@@ -745,7 +745,7 @@
       "forks_count": 1,
       "language": "Go",
       "fork": false,
-      "pushed_at": "2026-11-14T16:15:43Z"
+      "pushed_at": "2026-12-22T11:47:55Z"
     },
     {
       "name": "Infinity-Castle-ThreeJs",
@@ -775,7 +775,7 @@
       "forks_count": 0,
       "language": "Astro",
       "fork": false,
-      "pushed_at": "2026-12-21T07:31:30Z"
+      "pushed_at": "2026-12-22T07:42:24Z"
     },
     {
       "name": "Chronoscape-ThreeJs",
@@ -786,6 +786,16 @@
       "language": "Python",
       "fork": false,
       "pushed_at": "2026-12-16T15:54:49Z"
+    },
+    {
+      "name": "KludgeSmith-MacApp",
+      "html_url": "https://github.com/Thre4dripper/KludgeSmith-MacApp",
+      "description": "Unofficial macOS app for Royal Kludge keyboards: lighting, per-key RGB, key mapping, screen animations and music sync. Built for the RK S98.",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "language": "Swift",
+      "fork": false,
+      "pushed_at": "2026-12-22T18:34:30Z"
     }
   ]
 }
