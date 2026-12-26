@@ -649,6 +649,51 @@ button{font-family:inherit;cursor:pointer}
   background:#F2A93B;transform:translateX(-50%);opacity:0;transition:opacity .6s 1.4s;
   box-shadow:0 0 18px 6px rgba(242,169,59,.55)}
 .castle.built .glow{opacity:1}
+/* chronoscape atlas — a parchment Rome that unfolds on approach; era tabs flip data-era, and
+   each block, wall and monument shows only in the ages it carries (v0/v1/v2) */
+.atlas{margin-top:14px}
+.atlas-tabs{display:flex;gap:5px;justify-content:flex-end;margin-bottom:7px}
+.atlas-tabs button{font-family:var(--font-mono);font-size:10.5px;padding:3px 10px;border-radius:999px;
+  border:1px solid rgba(74,54,32,.35);background:transparent;color:#4A3620;transition:background .2s,color .2s}
+.atlas-tabs button:hover{border-color:#8B2E1F}
+.atlas-tabs button[aria-pressed="true"]{background:#8B2E1F;border-color:#8B2E1F;color:var(--washi)}
+.atlas-sheet{position:relative;border-radius:4px;box-shadow:0 10px 24px rgba(27,27,34,.22);
+  transform-origin:50% 0;transform:perspective(700px) rotateX(-82deg);opacity:0;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.atlas.unfolded .atlas-sheet{transform:none;opacity:1}
+/* the creases of a map that lived folded in an atlas */
+.atlas-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:4px;
+  background:linear-gradient(90deg,transparent 49.7%,rgba(74,54,32,.16) 50%,transparent 50.3%),
+    linear-gradient(transparent 49.5%,rgba(74,54,32,.12) 50%,transparent 50.5%)}
+.atlas-sheet svg{display:block;width:100%;height:auto}
+.at-paper{fill:#EFE2C4}
+.at-frame{fill:none;stroke:#8B6B43;stroke-width:1}
+.at-grid line{stroke:rgba(139,107,67,.2);stroke-width:.6;stroke-dasharray:2 3}
+.at-river{fill:none;stroke:#86AABD;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.at-river-name{font:italic 7.5px Georgia,'Times New Roman',serif;letter-spacing:.25em;fill:#5C7F92}
+.at-rose path{fill:#8B6B43}
+.at-wall{fill:none;stroke:#8B2E1F;stroke-width:1.2;stroke-dasharray:4 2;opacity:0;transition:opacity .5s}
+.at-blocks rect{fill:rgba(122,92,56,.55);opacity:0;transition:opacity .45s}
+.atlas[data-era="0"] .v0,.atlas[data-era="1"] .v1,.atlas[data-era="2"] .v2{opacity:1}
+.atlas-title{position:absolute;left:4%;top:7%;padding:3px 8px;border:1px solid rgba(139,107,67,.5);
+  background:rgba(239,226,196,.9);font:italic 10px Georgia,'Times New Roman',serif;color:#4A3620;pointer-events:none}
+.atlas-title b{font-style:normal;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-right:4px}
+/* monuments lie flat on the paper and rise when pointed at (or once, in a wave, as the map unfolds) */
+.atlas-mon{position:absolute;width:12%;padding:0;border:0;background:none;cursor:pointer;
+  transform:translate(-50%,-100%);opacity:0;transition:opacity .4s}
+.atlas-mon:not(.v0):not(.v1):not(.v2),.atlas[data-era="0"] .atlas-mon:not(.v0),
+.atlas[data-era="1"] .atlas-mon:not(.v1),.atlas[data-era="2"] .atlas-mon:not(.v2){pointer-events:none}
+.atlas-mon svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;transform:scaleY(.38);
+  transition:transform .45s cubic-bezier(.3,1.4,.5,1),filter .3s}
+.atlas-mon:is(:hover,:focus) svg{transform:translateY(-2px) scaleY(1);
+  filter:drop-shadow(0 5px 3px rgba(74,54,32,.35))}
+.atlas.unfolded .atlas-mon svg{animation:monwave 1.7s ease calc(1.1s + var(--md,0s))}
+@keyframes monwave{0%,100%{transform:scaleY(.38)}35%,65%{transform:translateY(-2px) scaleY(1)}}
+.atlas-mon span{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px);white-space:nowrap;
+  font-family:var(--font-mono);font-size:9.5px;padding:2px 6px;border-radius:3px;background:#4A3620;color:var(--washi);
+  opacity:0;transition:opacity .2s;pointer-events:none}
+.atlas-mon:is(:hover,:focus) span{opacity:1}
+.atlas-hint{margin-top:7px;text-align:center;font-family:var(--font-mono);font-size:10px;color:var(--ink-soft)}
 .rack{margin-top:14px;border:1px solid rgba(27,27,34,.2);border-radius:12px;overflow:hidden}
 .svc + .svc{border-top:1px solid rgba(27,27,34,.12)}
 .rack b{margin-left:auto;font-weight:400;font-size:11px;color:var(--ink-soft);white-space:nowrap}

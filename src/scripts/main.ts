@@ -4,7 +4,7 @@ import { TIMELINE, MAXZ, GATE_CAM, ERAS, BUDDY, RAIL_ITEMS, SITE } from '../data
 import { computeEra, applyTheme, eraW } from './era';
 import { initSky } from './sky';
 import {
-  initBoardy, initCastle, initQBlock, initCompile, initDeploy, createQuestsReveal,
+  initBoardy, initCastle, initAtlas, initQBlock, initCompile, initDeploy, createQuestsReveal,
   initMiniOS, createProctorStarter, initTools, initMigrate, createAgentChat,
   initEditorTabs, initRackPower, initStackWidget, initQueueWidget, initGraphBFS,
   initStore, initLan, initKaiConsole,
@@ -162,6 +162,7 @@ const revealQuests = createQuestsReveal();
 const startProctor = createProctorStarter();
 const playAgentChat = createAgentChat();
 const castle = initCastle();
+const atlas = initAtlas();
 
 /* ================= rocket co-pilot ================= */
 const buddy = document.getElementById('buddy')!;
@@ -430,6 +431,7 @@ function frame(t: number) {
     if (it.set === 'agent') playAgentChat();
     if (it.set === 'blueprint') document.getElementById('blueprint')?.classList.add('lit');
     if (it.set === 'castle' && castle) castle.classList.add('built');
+    if (it.set === 'atlas' && atlas) atlas.classList.add('unfolded');
   });
   for (let i = 0; i < ERAS.length; i++) {
     if (!eraSaid[i] && cam > GATE_CAM[i] + 120) {

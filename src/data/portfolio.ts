@@ -35,7 +35,7 @@ export const NOTES: string[] = [
 export type SetPiece =
   | 'ascii' | 'draw' | 'term' | 'castle' | 'rack'
   | 'compile' | 'deploy' | 'quests' | 'minios' | 'api'
-  | 'proctor' | 'tools' | 'migrate' | 'agent' | 'blueprint' | 'store';
+  | 'proctor' | 'tools' | 'migrate' | 'agent' | 'blueprint' | 'store' | 'atlas';
 
 /** Window chrome a chapter renders in — variety beyond the washi card. */
 export type Frame = 'terminal' | 'browser' | 'notebook' | 'phone' | 'editor' | 'rackmount' | 'idcard';
@@ -147,6 +147,12 @@ const RAW_TIMELINE: TimelineItem[] = [
     body: 'An infinite, self-assembling Japanese castle in the browser. Fly through it as a crow. Zero art assets.',
     set: 'castle',
     link: ['https://github.com/Thre4dripper/Infinity-Castle-ThreeJs', 'Fly the castle →'],
+  },
+  {
+    type: 'ch', yr: '2026', t: 'Chronoscape', skills: ['React Three Fiber', 'Blender', 'Python'],
+    body: 'An illustrated atlas of 36 historic cities through time. Unfold a hand-drawn map, turn the ages, and watch temples rise off the paper in 3D.',
+    set: 'atlas',
+    link: ['https://chronoscape.ijlalahmad.dev/', 'Open the atlas →'],
   },
   { type: 'fact', n: 6 },
   { type: 'gate', era: 4 },

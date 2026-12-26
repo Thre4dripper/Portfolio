@@ -13,6 +13,8 @@ const repos = github.repos as GhRepo[];
 const SKILL_ALIASES: Record<string, string[]> = {
   'Node.js': ['node'],
   'Three.js': ['three'],
+  'React Three Fiber': ['three', 'fiber'],
+  Blender: ['blender'],
   'Next.js': ['next'],
   'Raspberry Pi': ['raspberry', 'home-server'],
   'Self-hosting': ['server', 'self-host', 'homelab', 'home-server'],

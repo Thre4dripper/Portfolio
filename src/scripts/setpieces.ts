@@ -1,6 +1,6 @@
 /* Interactive set pieces inside chapter scenes: compile-and-run, deploy-to-
    monitor, the mini Android OS, proctoring wall, tool switcher, Lambda→ECS
-   migration, agent chat, Boardy canvas, castle and the ?-block. */
+   migration, agent chat, Boardy canvas, castle, the Chronoscape atlas and the ?-block. */
 import { FACTS_BLOCK } from '../data/portfolio';
 
 /* ---------- shared typewriter ---------- */
@@ -865,6 +865,25 @@ export function initCastle(): HTMLElement | null {
     setTimeout(() => castle.classList.add('built'), 80);
   });
   return castle;
+}
+
+/* ---------- chronoscape atlas (2026): unfolds on approach, era tabs turn the ages ---------- */
+export function initAtlas(): HTMLElement | null {
+  const atlas = document.getElementById('atlas');
+  if (!atlas) return null;
+  const label = document.getElementById('atlas-era')!;
+  const tabs = [...atlas.querySelectorAll<HTMLButtonElement>('.atlas-tabs button')];
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      atlas.dataset.era = tab.dataset.era;
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      label.textContent = `${tab.textContent} · ${tab.dataset.name}`;
+    }),
+  );
+  /* a click on a monument should not count as a click on the flight */
+  atlas.querySelectorAll('.atlas-mon').forEach((m) => m.addEventListener('click', (e) => e.stopPropagation()));
+  return atlas;
 }
 
 /* ---------- home server rack: power switch + per-service ping ---------- */

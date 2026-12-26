@@ -129,6 +129,53 @@ const KBD_ROWS: [number, boolean?][][] = [
   [[1.25], [1.25], [1.25], [6.25], [1.25], [1.25], [1.25], [1.25]],
 ];
 
+/* Chronoscape's set piece: a little parchment Rome in three ages, drawn once at build time.
+   Every block, wall and monument carries the ages it stood in (v0/v1/v2); the era tabs
+   only flip data-era on the sheet and CSS shows what belongs to that age. */
+const ATLAS_ERAS = [
+  { label: '600 BCE', name: 'The Kingdom' },
+  { label: '100 CE', name: 'High Empire' },
+  { label: '1300', name: 'Medieval' },
+];
+const tiberX = (y: number) => 84 + 15 * Math.sin(y / 26);
+const tiberPath = Array.from({ length: 18 }, (_, i) => {
+  const y = i * 10;
+  return `${i ? 'L' : 'M'}${tiberX(y).toFixed(1)} ${y}`;
+}).join(' ');
+/* monuments: x/y on the 320×170 sheet, the ages they stood in, and a front elevation to raise */
+const ATLAS_MONUMENTS = [
+  { name: 'Huts on the Palatine', x: 182, y: 102, v: 'v0',
+    svg: '<path d="M2 20 L10 9 L18 20 Z M20 20 L27 11 L34 20 Z" fill="#C9A46A" stroke="#4A3620" stroke-width="1.4"/><path d="M4 20 h12 v6 h-12 Z M22 20 h10 v6 h-10 Z" fill="#E8D6AE" stroke="#4A3620" stroke-width="1.4"/>' },
+  { name: 'Temple of Jupiter', x: 160, y: 80, v: 'v1',
+    svg: '<path d="M3 11 L18 3 L33 11 Z" fill="#C9A46A" stroke="#4A3620" stroke-width="1.4"/><path d="M5 11 h26 M7 12 v11 M13 12 v11 M19 12 v11 M25 12 v11 M30 12 v11" stroke="#4A3620" stroke-width="1.6"/><path d="M3 23 h30 v3 h-30 Z" fill="#E8D6AE" stroke="#4A3620" stroke-width="1.4"/>' },
+  { name: 'Pantheon', x: 141, y: 62, v: 'v1 v2',
+    svg: '<path d="M14 14 A9 9 0 0 1 32 14 Z" fill="#E8D6AE" stroke="#4A3620" stroke-width="1.4"/><path d="M14 14 h18 v12 h-18 Z" fill="#E8D6AE" stroke="#4A3620" stroke-width="1.4"/><path d="M2 14 L8 9 L14 14 Z" fill="#C9A46A" stroke="#4A3620" stroke-width="1.2"/><path d="M3 15 v11 M7 15 v11 M11 15 v11" stroke="#4A3620" stroke-width="1.4"/>' },
+  { name: 'Colosseum', x: 216, y: 104, v: 'v1 v2',
+    svg: '<path d="M2 6 h32 v20 h-32 Z" fill="#E8D6AE" stroke="#4A3620" stroke-width="1.4"/><path d="M2 13 h32 M2 20 h32" stroke="#4A3620" stroke-width="1"/><g fill="#4A3620"><path d="M5 12 a2 2 0 0 1 4 0 v-1 Z M11 12 a2 2 0 0 1 4 0 Z M17 12 a2 2 0 0 1 4 0 Z M23 12 a2 2 0 0 1 4 0 Z M29 12 a2 2 0 0 1 4 0 Z"/><path d="M5 19 a2 2 0 0 1 4 0 Z M11 19 a2 2 0 0 1 4 0 Z M17 19 a2 2 0 0 1 4 0 Z M23 19 a2 2 0 0 1 4 0 Z M29 19 a2 2 0 0 1 4 0 Z"/><path d="M5 26 v-3 a2 2 0 0 1 4 0 v3 Z M11 26 v-3 a2 2 0 0 1 4 0 v3 Z M17 26 v-3 a2 2 0 0 1 4 0 v3 Z M23 26 v-3 a2 2 0 0 1 4 0 v3 Z M29 26 v-3 a2 2 0 0 1 4 0 v3 Z"/></g>' },
+  { name: 'Circus Maximus', x: 180, y: 130, v: 'v1',
+    svg: '<path d="M2 26 v-8 q0 -4 6 -4 h22 q4 0 4 4 v8 Z" fill="#E8D6AE" stroke="#4A3620" stroke-width="1.4"/><path d="M4 20 h28 M4 23 h28" stroke="#4A3620" stroke-width=".9"/><path d="M17 14 v-6 l1 -2 l1 2 v6" fill="#C9A46A" stroke="#4A3620" stroke-width="1.1"/>' },
+  { name: "Old St Peter's", x: 42, y: 50, v: 'v2',
+    svg: '<path d="M4 14 L18 6 L32 14 Z" fill="#C9A46A" stroke="#4A3620" stroke-width="1.4"/><path d="M5 14 h26 v12 h-26 Z" fill="#E8D6AE" stroke="#4A3620" stroke-width="1.4"/><path d="M18 0 v6 M15.5 2.5 h5" stroke="#4A3620" stroke-width="1.4"/><path d="M15 26 v-6 a3 3 0 0 1 6 0 v6" fill="#4A3620"/>' },
+];
+
+const atlasBlocks: { x: number; y: number; w: number; h: number; v: string }[] = [];
+for (let y = 12; y < 160; y += 11) {
+  for (let x = 104; x < 306; x += 13) {
+    if (x < tiberX(y) + 14) continue;
+    /* leave each monument an open square to rise from */
+    if (ATLAS_MONUMENTS.some((m) => Math.abs(x + 5 - m.x) < 21 && y > m.y - 16 && y < m.y + 4)) continue;
+    const j = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    const r = j - Math.floor(j);
+    const d = Math.hypot(x - 178, (y - 92) * 1.2);
+    const eras = [d < 30 && r > 0.35, d < 108 && r > 0.12, (x < 196 && y < 118 && d < 92 && r > 0.2) || (d < 26 && r > 0.6)];
+    if (!eras.some(Boolean)) continue;
+    atlasBlocks.push({
+      x, y, w: 8 + Math.round(r * 3), h: 6 + Math.round(r * 2),
+      v: eras.map((on, i) => (on ? `v${i}` : '')).filter(Boolean).join(' '),
+    });
+  }
+}
+
 /* Horizontal fan-out is emitted as sign + magnitude so CSS can scale the whole
    layout per breakpoint (--dxk): full on desktop, gentler on tablets where the
    asymmetry is obvious, zero on phones. --dx itself is composed in global.css. */
@@ -971,6 +1018,50 @@ int main() {
                     <polygon points="9,7 14,1 13,8" fill="#D8492B"></polygon>
                   </svg>
                 </span>
+              </div>
+            )}
+            {item.set === 'atlas' && (
+              <div class="atlas" id="atlas" data-era="1">
+                <div class="atlas-tabs" role="group" aria-label="Turn the ages">
+                  {ATLAS_ERAS.map((e, i) => (
+                    <button data-era={i} data-name={e.name} aria-pressed={i === 1 ? 'true' : 'false'}>{e.label}</button>
+                  ))}
+                </div>
+                <div class="atlas-sheet">
+                  <svg viewBox="0 0 320 170" aria-hidden="true">
+                    <rect x="1" y="1" width="318" height="168" rx="3" class="at-paper" />
+                    <rect x="5" y="5" width="310" height="160" rx="2" class="at-frame" />
+                    <g class="at-grid">
+                      {[64, 128, 192, 256].map((x) => <line x1={x} y1="5" x2={x} y2="165" />)}
+                      {[57, 113].map((y) => <line x1="5" y1={y} x2="315" y2={y} />)}
+                    </g>
+                    <path d={tiberPath} class="at-river" />
+                    <ellipse cx="180" cy="90" rx="64" ry="54" class="at-wall v1" />
+                    <ellipse cx="172" cy="88" rx="112" ry="76" class="at-wall v2" />
+                    <g class="at-blocks">
+                      {atlasBlocks.map((b) => <rect x={b.x} y={b.y} width={b.w} height={b.h} class={b.v} />)}
+                    </g>
+                    <text x="12" y="158" class="at-river-name">TIBERIS</text>
+                    <g class="at-rose" transform="translate(292 30)">
+                      <path d="M0 -14 L3 0 L0 14 L-3 0 Z" />
+                      <path d="M-14 0 L0 -3 L14 0 L0 3 Z" opacity=".55" />
+                    </g>
+                  </svg>
+                  {ATLAS_MONUMENTS.map((m, i) => (
+                    <button
+                      class={`atlas-mon ${m.v}`}
+                      style={`left:${((m.x / 320) * 100).toFixed(2)}%;top:${((m.y / 170) * 100).toFixed(2)}%;--md:${i * 0.18}s`}
+                      aria-label={m.name}
+                    >
+                      <svg viewBox="0 0 36 28" aria-hidden="true" set:html={m.svg} />
+                      <span>{m.name}</span>
+                    </button>
+                  ))}
+                  <div class="atlas-title">
+                    <b>Roma</b> <span id="atlas-era">{ATLAS_ERAS[1].label} · {ATLAS_ERAS[1].name}</span>
+                  </div>
+                </div>
+                <div class="atlas-hint">point at a monument and it rises · turn the ages above</div>
               </div>
             )}
             {item.set === 'rack' && (
