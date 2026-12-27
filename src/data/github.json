@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-26T07:30:19.659Z",
+  "syncedAt": "2026-12-27T07:29:21.782Z",
   "user": {
     "login": "Thre4dripper",
     "avatar_url": "https://avatars.githubusercontent.com/u/82382156?v=4",
@@ -13,7 +13,7 @@
       "year": 2021
     },
     "orgs": [],
-    "totalStars": 96,
+    "totalStars": 97,
     "publicRepos": 78
   },
   "repos": [
@@ -445,7 +445,7 @@
       "forks_count": 1,
       "language": "JavaScript",
       "fork": false,
-      "pushed_at": "2026-12-26T05:18:38Z"
+      "pushed_at": "2026-12-27T05:02:23Z"
     },
     {
       "name": "Canvas-ParticleText-WebApp",
@@ -775,7 +775,7 @@
       "forks_count": 0,
       "language": "Astro",
       "fork": false,
-      "pushed_at": "2026-12-25T07:49:45Z"
+      "pushed_at": "2026-12-26T18:59:30Z"
     },
     {
       "name": "Chronoscape-ThreeJs",
@@ -785,13 +785,13 @@
       "forks_count": 1,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-23T15:55:26Z"
+      "pushed_at": "2026-12-26T21:11:26Z"
     },
     {
       "name": "KludgeSmith-MacApp",
       "html_url": "https://github.com/Thre4dripper/KludgeSmith-MacApp",
       "description": "Unofficial macOS app for Royal Kludge keyboards: lighting, per-key RGB, key mapping, screen animations and music sync. Built for the RK S98.",
-      "stargazers_count": 1,
+      "stargazers_count": 2,
       "forks_count": 0,
       "language": "Swift",
       "fork": false,
