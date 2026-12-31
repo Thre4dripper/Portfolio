@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-30T08:09:22.506Z",
+  "syncedAt": "2026-12-31T08:11:09.968Z",
   "user": {
     "login": "Thre4dripper",
     "avatar_url": "https://avatars.githubusercontent.com/u/82382156?v=4",
@@ -445,7 +445,7 @@
       "forks_count": 1,
       "language": "JavaScript",
       "fork": false,
-      "pushed_at": "2026-12-30T05:42:28Z"
+      "pushed_at": "2026-12-31T05:44:42Z"
     },
     {
       "name": "Canvas-ParticleText-WebApp",
@@ -752,7 +752,7 @@
       "html_url": "https://github.com/Thre4dripper/Infinity-Castle-ThreeJs",
       "description": "🏮 An infinite, self-assembling Japanese castle in your browser. Fly through it as a crow — procedural architecture, weather and sound, zero art assets. Pure Three.js. 無限城",
       "stargazers_count": 28,
-      "forks_count": 2,
+      "forks_count": 3,
       "language": "TypeScript",
       "fork": false,
       "pushed_at": "2026-12-30T07:18:31Z"
@@ -775,7 +775,7 @@
       "forks_count": 0,
       "language": "Astro",
       "fork": false,
-      "pushed_at": "2026-12-30T05:00:51Z"
+      "pushed_at": "2026-12-30T08:09:25Z"
     },
     {
       "name": "Chronoscape-ThreeJs",
@@ -785,7 +785,7 @@
       "forks_count": 1,
       "language": "Python",
       "fork": false,
-      "pushed_at": "2026-12-27T13:08:27Z"
+      "pushed_at": "2026-12-30T15:54:33Z"
     },
     {
       "name": "KludgeSmith-MacApp",
